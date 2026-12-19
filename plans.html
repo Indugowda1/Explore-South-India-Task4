@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Travel Plans | Explore South India</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background: #f6f2e8;
+            color: #17251f;
+            margin: 0;
+        }
+
+        .plans-header {
+            background: #173d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .plans-header a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .plan-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #0002;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #173d32;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .plan-card {
+            background: white;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0002;
+        }
+
+        .delete-btn {
+            background: #b3261e;
+        }
+
+        #message {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="plans-header">
+    <h1>My Travel Plans</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="account.html">My Account</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <p id="message"></p>
+
+    <div id="loginRequired" class="hidden">
+        <h2>Please login first</h2>
+        <p>Login to create and manage your travel plans.</p>
+        <a href="account.html">Go to Login</a>
+    </div>
+
+    <section id="plansSection" class="hidden">
+
+        <div class="plan-form">
+
+            <h2>Create Travel Plan</h2>
+
+            <form id="planForm">
+
+                <label for="destination">Select Destination</label>
+                <select id="destination" required>
+                    <option value="">Select a destination</option>
+                </select>
+
+                <label for="travelDate">Travel Date</label>
+                <input type="date" id="travelDate" required>
+
+                <label for="notes">Travel Notes</label>
+                <textarea
+                    id="notes"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Enter your travel plans..."
+                ></textarea>
+
+                <button type="submit" id="saveBtn">
+                    Save Travel Plan
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelBtn"
+                    class="hidden"
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+        </div>
+
+        <h2>Saved Travel Plans</h2>
+
+        <div id="plansList"></div>
+
+    </section>
+
+</main>
+
+<script>
+
+const message = document.getElementById("message");
+const planForm = document.getElementById("planForm");
+const destination = document.getElementById("destination");
+const travelDate = document.getElementById("travelDate");
+const notes = document.getElementById("notes");
+const plansList = document.getElementById("plansList");
+const saveBtn = document.getElementById("saveBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+
+let editingId = null;
+
+function showMessage(text, success = false) {
+    message.textContent = text;
+    message.style.color = success ? "green" : "red";
+}
+
+async function checkLogin() {
+
+    try {
+
+        const response = await fetch("/api/user/status");
+        const data = await response.json();
+
+        if (data.loggedIn) {
+
+            document.getElementById("plansSection")
+                .classList.remove("hidden");
+
+            showMessage("Welcome, " + data.username, true);
+
+            await loadDestinations();
+            await loadPlans();
+
+        } else {
+
+            document.getElementById("loginRequired")
+                .classList.remove("hidden");
+
+        }
+
+    } catch (error) {
+
+        showMessage("Unable to connect to server.");
+
+    }
+
+}
+
+async function loadDestinations() {
+
+    const response = await fetch("/api/destinations");
+
+    if (!response.ok) {
+        throw new Error("Unable to load destinations");
+    }
+
+    const destinations = await response.json();
+
+    destination.innerHTML =
+        '<option value="">Select a destination</option>';
+
+    destinations.forEach(place => {
+
+        const option = document.createElement("option");
+
+        option.value = place.id;
+
+        option.textContent =
+            place.name + " - " + place.state;
+
+        destination.appendChild(option);
+
+    });
+
+}
+
+async function loadPlans() {
+
+    const response = await fetch("/api/plans");
+
+    if (!response.ok) {
+        throw new Error("Unable to load plans");
+    }
+
+    const plans = await response.json();
+
+    plansList.innerHTML = "";
+
+    if (plans.length === 0) {
+
+        const p = document.createElement("p");
+
+        p.textContent = "No saved travel plans yet.";
+
+        plansList.appendChild(p);
+
+        return;
+
+    }
+
+    plans.forEach(plan => {
+
+        const card = document.createElement("div");
+        card.className = "plan-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = plan.name;
+
+        const state = document.createElement("p");
+        state.textContent = "State: " + plan.state;
+
+        const date = document.createElement("p");
+        date.textContent =
+            "Travel Date: " + (plan.travel_date || "Not selected");
+
+        const note = document.createElement("p");
+        note.textContent =
+            "Notes: " + (plan.notes || "No notes");
+
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+
+        editBtn.onclick = () => {
+
+            editingId = plan.id;
+
+            destination.value = plan.destination_id;
+            destination.disabled = true;
+
+            travelDate.value = plan.travel_date || "";
+            notes.value = plan.notes || "";
+
+            saveBtn.textContent = "Update Plan";
+
+            cancelBtn.classList.remove("hidden");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        };
+
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
+
+        deleteBtn.onclick = async () => {
+
+            if (!confirm("Delete this travel plan?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    "/api/plans/" + plan.id,
+                    { method: "DELETE" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Delete failed");
+                }
+
+                resetForm();
+
+                await loadPlans();
+
+                showMessage("Travel plan deleted!", true);
+
+            } catch (error) {
+
+                showMessage("Unable to delete plan.");
+
+            }
+
+        };
+
+        card.append(
+            heading,
+            state,
+            date,
+            note,
+            editBtn,
+            deleteBtn
+        );
+
+        plansList.appendChild(card);
+
+    });
+
+}
+
+function resetForm() {
+
+    planForm.reset();
+
+    editingId = null;
+
+    destination.disabled = false;
+
+    saveBtn.textContent = "Save Travel Plan";
+
+    cancelBtn.classList.add("hidden");
+
+}
+
+cancelBtn.onclick = resetForm;
+
+planForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const planData = {
+
+        destination_id: Number(destination.value),
+
+        travel_date: travelDate.value,
+
+        notes: notes.value
+
+    };
+
+    try {
+
+        const url = editingId
+            ? "/api/plans/" + editingId
+            : "/api/plans";
+
+        const method = editingId ? "PUT" : "POST";
+
+        const response = await fetch(url, {
+
+            method: method,
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(planData)
+
+        });
+
+        if (!response.ok) {
+
+            const errorData = await response.json();
+
+            throw new Error(
+                errorData.message || "Unable to save plan"
+            );
+
+        }
+
+        const successMessage = editingId
+            ? "Travel plan updated successfully!"
+            : "Travel plan saved successfully!";
+
+        resetForm();
+
+        await loadPlans();
+
+        showMessage(successMessage, true);
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+    }
+
+});
+
+checkLogin();
+
+</script>
+
+</body>
+</html>

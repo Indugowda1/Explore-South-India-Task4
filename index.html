@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore South India | Travel Discovery Website</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            visibility: hidden;
+        }
+    </style>
+
+    <script>
+        async function checkAuthentication() {
+            try {
+                const response = await fetch("/api/user/status", {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Login required");
+                }
+
+                const data = await response.json();
+
+                if (!data.loggedIn) {
+                    window.location.replace("/account.html");
+                    return;
+                }
+
+                document.documentElement.classList.add("authenticated");
+
+                const style = document.createElement("style");
+                style.textContent = "body { visibility: visible; }";
+                document.head.appendChild(style);
+
+            } catch (error) {
+                window.location.replace("/account.html");
+            }
+        }
+
+        checkAuthentication();
+    </script>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            EXPLORE <span>SOUTH INDIA</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="plans.html">My Travel Plans</a></li>
+        </ul>
+
+        <a href="#destinations" class="nav-button">EXPLORE NOW</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="small-heading">DISCOVER THE BEAUTY OF SOUTH INDIA</p>
+
+        <h1>Journeys That<br>Stay <span>Forever.</span></h1>
+
+        <p class="hero-description">
+            Explore beautiful destinations, ancient temples,
+            historic monuments and unforgettable experiences
+            across South India.
+        </p>
+
+        <a href="#destinations" class="explore-button">
+            EXPLORE DESTINATIONS
+        </a>
+
+        <p class="hero-bottom">
+            CULTURE &nbsp; | &nbsp; HERITAGE &nbsp; | &nbsp; NATURE
+        </p>
+    </div>
+</section>
+
+<section class="introduction">
+    <h2>Discover the stories, culture and beauty of South India.</h2>
+
+    <p>
+        From historic monuments and peaceful temples to beautiful
+        landscapes and vibrant cities, South India offers countless
+        places waiting to be explored. Discover destinations and
+        plan your next journey with us.
+    </p>
+</section>
+
+<section class="destinations" id="destinations">
+
+    <div class="section-title">
+        <h2>Explore Destinations</h2>
+        <p id="destination-count">
+            Discover amazing places across South India.
+        </p>
+    </div>
+
+    <div class="destination-grid">
+
+        <article class="destination-card">
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/BELLARY_FORT_2.jpg/960px-BELLARY_FORT_2.jpg"
+                     alt="Ballari Fort at Sunset"
+                     loading="lazy">
+                <span class="number">01</span>
+            </div>
+
+            <div class="card-content">
+                <p class="state">KARNATAKA</p>
+                <h3>Ballari</h3>
+
+                <p class="description">
+                    Discover Ballari, a historic city known for its
+                    impressive fort, temples and cultural heritage.
+                </p>
+
+                <div class="places">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Ballari+Fort"
+                       target="_blank" rel="noopener noreferrer">Ballari Fort ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Durgamma+Temple+Ballari"
+                       target="_blank" rel="noopener noreferrer">Durgamma Temple ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Ballari+Flower+Market"
+                       target="_blank" rel="noopener noreferrer">Flower Market ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="destination-card">
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1000&q=80"
+                     alt="Bengaluru city"
+                     loading="lazy">
+                <span class="number">02</span>
+            </div>
+
+            <div class="card-content">
+                <p class="state">KARNATAKA</p>
+                <h3>Bengaluru</h3>
+
+                <p class="description">
+                    Experience the Garden City, famous for its parks,
+                    modern lifestyle, shopping and beautiful landmarks.
+                </p>
+
+                <div class="places">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lalbagh+Botanical+Garden"
+                       target="_blank" rel="noopener noreferrer">Lalbagh ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Bangalore+Palace"
+                       target="_blank" rel="noopener noreferrer">Bangalore Palace ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Vidhana+Soudha"
+                       target="_blank" rel="noopener noreferrer">Vidhana Soudha ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="destination-card">
+            <div class="image-container">
+                <img src="https://cdn.wallpaperhub.app/cloudcache/a/a/0/e/4/e/aa0e4e5bd45e7157d3081a5fdedaef4bdce47c52.jpg"
+                     alt="Charminar illuminated at night"
+                     loading="lazy">
+                <span class="number">03</span>
+            </div>
+
+            <div class="card-content">
+                <p class="state">TELANGANA</p>
+                <h3>Hyderabad</h3>
+
+                <p class="description">
+                    Explore the City of Pearls, known for its royal
+                    history, delicious food and iconic monuments.
+                </p>
+
+                <div class="places">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Charminar+Hyderabad"
+                       target="_blank" rel="noopener noreferrer">Charminar ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Golconda+Fort"
+                       target="_blank" rel="noopener noreferrer">Golconda Fort ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hussain+Sagar"
+                       target="_blank" rel="noopener noreferrer">Hussain Sagar ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="destination-card">
+            <div class="image-container">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Venkateshwara_Tirupati_Temple.jpg"
+                     alt="Tirupati temple"
+                     loading="lazy">
+                <span class="number">04</span>
+            </div>
+
+            <div class="card-content">
+                <p class="state">ANDHRA PRADESH</p>
+                <h3>Tirupati</h3>
+
+                <p class="description">
+                    Visit the spiritual destination of Tirupati,
+                    famous for its sacred temples and scenic hills.
+                </p>
+
+                <div class="places">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tirumala+Temple"
+                       target="_blank" rel="noopener noreferrer">Tirumala Temple ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Kapila+Theertham"
+                       target="_blank" rel="noopener noreferrer">Kapila Theertham ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Silathoranam"
+                       target="_blank" rel="noopener noreferrer">Silathoranam ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="destination-card">
+            <div class="image-container">
+                <img src="https://www.10wallpaper.com/wallpaper/1920x1200/2401/Virupaksha_temple_Hampi_Karnataka_India_Bing_4K_1920x1200.jpg"
+                     alt="Hampi heritage"
+                     loading="lazy">
+                <span class="number">05</span>
+            </div>
+
+            <div class="card-content">
+                <p class="state">KARNATAKA</p>
+                <h3>Hampi</h3>
+
+                <p class="description">
+                    Step into history at Hampi, a UNESCO World Heritage
+                    Site filled with ancient temples and ruins.
+                </p>
+
+                <div class="places">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Virupaksha+Temple+Hampi"
+                       target="_blank" rel="noopener noreferrer">Virupaksha Temple ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Vijaya+Vittala+Temple+Hampi"
+                       target="_blank" rel="noopener noreferrer">Vittala Temple ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hampi+Stone+Chariot"
+                       target="_blank" rel="noopener noreferrer">Stone Chariot ↗</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="destination-card">
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/MYSORE_PALACE_3.jpg"
+                     alt="Mysuru Palace"
+                     loading="lazy">
+                <span class="number">06</span>
+            </div>
+
+            <div class="card-content">
+                <p class="state">KARNATAKA</p>
+                <h3>Mysuru</h3>
+
+                <p class="description">
+                    Experience the royal charm of Mysuru, famous for
+                    its magnificent palace, gardens and traditions.
+                </p>
+
+                <div class="places">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Mysore+Palace"
+                       target="_blank" rel="noopener noreferrer">Mysore Palace ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Chamundi+Hills"
+                       target="_blank" rel="noopener noreferrer">Chamundi Hills ↗</a>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Brindavan+Gardens"
+                       target="_blank" rel="noopener noreferrer">Brindavan Gardens ↗</a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="experiences" id="experiences">
+    <p class="small-heading">MAKE EVERY JOURNEY SPECIAL</p>
+
+    <h2>More Than Just Destinations</h2>
+
+    <p>
+        Discover ancient heritage, peaceful nature, beautiful
+        architecture, local culture and memorable experiences
+        throughout South India.
+    </p>
+</section>
+
+<section class="about" id="about">
+    <p class="small-heading">OUR STORY</p>
+
+    <h2>About Explore South India</h2>
+
+    <p>
+        Explore South India is a travel discovery website created
+        to showcase selected destinations across South India.
+        Discover places, learn about their attractions and find
+        their locations through Google Maps.
+    </p>
+</section>
+
+<footer>
+    <h3>EXPLORE SOUTH INDIA</h3>
+
+    <p>Discover places. Experience culture. Create memories.</p>
+
+    <p class="copyright">
+        © 2026 Explore South India. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+async function loadDestinations() {
+    const grid = document.querySelector(".destination-grid");
+    const countText = document.getElementById("destination-count");
+
+    try {
+        const response = await fetch("/api/destinations", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not load destinations");
+        }
+
+        const destinations = await response.json();
+
+        if (!Array.isArray(destinations)) {
+            throw new Error("Invalid destination data");
+        }
+
+        const originalCards = Array.from(
+            grid.querySelectorAll(".destination-card")
+        );
+
+        const originalCardMap = new Map();
+
+        originalCards.forEach(card => {
+            const name = card.querySelector("h3").textContent
+                .trim().toLowerCase();
+
+            originalCardMap.set(name, card);
+        });
+
+        grid.innerHTML = "";
+
+        destinations.forEach((destination, index) => {
+            const key = String(destination.name || "")
+                .trim().toLowerCase();
+
+            if (!key) return;
+
+            let card = originalCardMap.get(key);
+
+            if (card) {
+                card.querySelector(".state").textContent =
+                    destination.state.toUpperCase();
+
+                if (destination.description) {
+                    card.querySelector(".description").textContent =
+                        destination.description;
+                }
+
+                if (destination.image) {
+                    const img = card.querySelector(".image-container img");
+
+                    if (img) {
+                        img.src = destination.image;
+                    }
+                }
+
+                const places = card.querySelector(".places");
+                const attractions = [];
+
+                for (let i = 1; i <= 3; i++) {
+                    const name = destination[`attraction${i}_name`];
+                    const link = destination[`attraction${i}_link`];
+
+                    if (name && link) {
+                        attractions.push({ name, link });
+                    }
+                }
+
+                if (attractions.length > 0) {
+                    places.innerHTML = "";
+
+                    attractions.forEach(attraction => {
+                        const link = document.createElement("a");
+
+                        link.href = attraction.link;
+                        link.textContent = attraction.name + " ↗";
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+
+                        places.appendChild(link);
+                    });
+                }
+
+                if (destination.map_link) {
+                    let mapLink = places.querySelector(".database-map-link");
+
+                    if (!mapLink) {
+                        mapLink = document.createElement("a");
+                        mapLink.className = "database-map-link";
+                        places.appendChild(mapLink);
+                    }
+
+                    mapLink.href = destination.map_link;
+                    mapLink.textContent = "View Location ↗";
+                    mapLink.target = "_blank";
+                    mapLink.rel = "noopener noreferrer";
+                }
+
+            } else {
+                card = document.createElement("article");
+                card.className = "destination-card";
+
+                const imageContainer = document.createElement("div");
+                imageContainer.className = "image-container";
+
+                if (destination.image) {
+                    const img = document.createElement("img");
+
+                    img.src = destination.image;
+                    img.alt = destination.name;
+                    img.loading = "lazy";
+
+                    imageContainer.appendChild(img);
+                } else {
+                    const placeholder = document.createElement("div");
+
+                    placeholder.textContent = destination.name;
+
+                    placeholder.style.cssText = `
+                        height: 250px;
+                        width: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: linear-gradient(135deg, #172b45, #52677d);
+                        color: white;
+                        font-size: 24px;
+                        font-family: Georgia, serif;
+                    `;
+
+                    imageContainer.appendChild(placeholder);
+                }
+
+                const number = document.createElement("span");
+                number.className = "number";
+                number.textContent = String(index + 1).padStart(2, "0");
+
+                imageContainer.appendChild(number);
+
+                const content = document.createElement("div");
+                content.className = "card-content";
+
+                const state = document.createElement("p");
+                state.className = "state";
+                state.textContent = destination.state.toUpperCase();
+
+                const heading = document.createElement("h3");
+                heading.textContent = destination.name;
+
+                const description = document.createElement("p");
+                description.className = "description";
+                description.textContent = destination.description ||
+                    "Discover " + destination.name +
+                    " and explore the beauty of " + destination.state + ".";
+
+                const places = document.createElement("div");
+                places.className = "places";
+
+                for (let i = 1; i <= 3; i++) {
+                    const attractionName =
+                        destination[`attraction${i}_name`];
+
+                    const attractionLink =
+                        destination[`attraction${i}_link`];
+
+                    if (attractionName && attractionLink) {
+                        const link = document.createElement("a");
+
+                        link.href = attractionLink;
+                        link.textContent = attractionName + " ↗";
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+
+                        places.appendChild(link);
+                    }
+                }
+
+                if (destination.map_link) {
+                    const mapLink = document.createElement("a");
+
+                    mapLink.href = destination.map_link;
+                    mapLink.textContent = "View Location ↗";
+                    mapLink.target = "_blank";
+                    mapLink.rel = "noopener noreferrer";
+
+                    places.appendChild(mapLink);
+                }
+
+                content.appendChild(state);
+                content.appendChild(heading);
+                content.appendChild(description);
+                content.appendChild(places);
+
+                card.appendChild(imageContainer);
+                card.appendChild(content);
+            }
+
+            grid.appendChild(card);
+        });
+
+        countText.textContent =
+            destinations.length +
+            " amazing places. Countless memories.";
+
+    } catch (error) {
+        console.error("Destination loading error:", error);
+
+        countText.textContent =
+            "Showing available destinations.";
+    }
+}
+
+loadDestinations();
+</script>
+
+</body>
+</html>

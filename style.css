@@ -1,0 +1,493 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #f6f2e8;
+    color: #17251f;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #101d2b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1350px;
+    margin: auto;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #d5b16a;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #d5b16a;
+}
+
+.nav-button {
+    color: #17251f;
+    background: #d5b16a;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    color: white;
+
+    background:
+        linear-gradient(
+            rgba(8, 20, 30, 0.40),
+            rgba(8, 20, 30, 0.60)
+        ),
+        url("https://www.10wallpaper.com/wallpaper/1920x1200/2401/Virupaksha_temple_Hampi_Karnataka_India_Bing_4K_1920x1200.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.small-heading {
+    color: #bd9855;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #d5b16a;
+}
+
+.hero-description {
+    max-width: 530px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #eeeeee;
+    margin-bottom: 30px;
+}
+
+.explore-button {
+    display: inline-block;
+    background: #d5b16a;
+    color: #17251f;
+    text-decoration: none;
+    padding: 14px 22px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore-button:hover {
+    background: white;
+}
+
+.hero-bottom {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    margin-top: 45px;
+    color: #eeeeee;
+}
+
+/* INTRODUCTION */
+
+.introduction {
+    max-width: 1250px;
+    margin: auto;
+    padding: 85px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.introduction h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    color: #203d4a;
+}
+
+.introduction > p {
+    border-left: 1px solid #c9b990;
+    padding-left: 25px;
+    color: #77756d;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* DESTINATIONS */
+
+.destinations {
+    max-width: 1350px;
+    margin: auto;
+    padding: 60px 5% 100px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    color: #203d4a;
+}
+
+.section-title > p {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #888477;
+}
+
+/* DESTINATION GRID */
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.destination-card {
+    background: #fffdf7;
+    border: 1px solid #e8e0ce;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.10);
+}
+
+/* IMAGES */
+
+.image-container {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background: #e1dfd4;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s;
+}
+
+.destination-card:hover img {
+    transform: scale(1.05);
+}
+
+.number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d5b16a;
+    color: #17251f;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    border-radius: 50%;
+}
+
+/* CARD CONTENT */
+
+.card-content {
+    padding: 25px;
+}
+
+.state {
+    color: #9a8356;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.card-content h3 {
+    color: #203d4a;
+    font-size: 27px;
+    margin: 7px 0 12px;
+}
+
+.description {
+    color: #77756d;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* ATTRACTION LINKS */
+
+.places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 15px;
+    border-top: 1px solid #e9e3d6;
+    padding-top: 15px;
+}
+
+.places a {
+    color: #52675c;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    text-decoration: none;
+    border-bottom: 1px solid #c8c1af;
+    padding-bottom: 3px;
+    transition: 0.3s;
+}
+
+.places a:hover {
+    color: #bd9855;
+    border-color: #bd9855;
+}
+
+/* EXPERIENCES */
+
+.experiences {
+    padding: 85px 20px;
+    text-align: center;
+    background: #e9e4d7;
+}
+
+.experiences h2,
+.about h2 {
+    font-size: 36px;
+    color: #203d4a;
+    margin-bottom: 15px;
+}
+
+.experiences > p:last-child {
+    max-width: 650px;
+    margin: auto;
+    color: #77756d;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    padding: 85px 25px;
+    text-align: center;
+}
+
+.about > p:last-child {
+    color: #77756d;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 20px;
+    background: #101d2b;
+    text-align: center;
+    color: white;
+}
+
+footer p {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin-top: 10px;
+    color: #d5d5d5;
+}
+
+.copyright {
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 20px;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .introduction {
+        gap: 30px;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 65px 25px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .introduction {
+        grid-template-columns: 1fr;
+        padding: 60px 25px;
+        gap: 25px;
+    }
+
+    .introduction h2 {
+        font-size: 32px;
+    }
+
+    .introduction > p {
+        padding-left: 15px;
+    }
+
+    .destinations {
+        padding: 45px 18px 65px;
+    }
+
+    .section-title {
+        display: block;
+    }
+
+    .section-title h2 {
+        font-size: 31px;
+    }
+
+    .section-title > p {
+        margin-top: 10px;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .image-container {
+        height: 240px;
+    }
+
+    .experiences,
+    .about {
+        padding: 65px 22px;
+    }
+
+    .experiences h2,
+    .about h2 {
+        font-size: 29px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+}

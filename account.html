@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register | Explore South India</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(10, 30, 25, 0.45),
+                    rgba(10, 30, 25, 0.55)
+                ),
+                url("https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1920&q=85");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .brand {
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .brand h1 {
+            font-size: 36px;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 8px #000;
+        }
+
+        .brand span {
+            color: #f3c66b;
+        }
+
+        .brand p {
+            margin-top: 8px;
+            font-size: 16px;
+            text-shadow: 0 2px 5px #000;
+        }
+
+        .account-box {
+            width: 100%;
+            max-width: 430px;
+            background: #fffdf7;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #173d32;
+            background: transparent;
+            color: #173d32;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .tab.active {
+            background: #173d32;
+            color: white;
+        }
+
+        h2 {
+            color: #173d32;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #17251f;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: 2px solid #477d69;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #173d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .main-btn:hover {
+            background: #245c4b;
+        }
+
+        .main-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 18px;
+            color: #444;
+        }
+
+        .switch-text button {
+            background: none;
+            border: none;
+            color: #173d32;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        #message {
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+            text-shadow: 0 2px 5px #000;
+        }
+
+        @media (max-width: 480px) {
+            .brand h1 {
+                font-size: 26px;
+            }
+
+            .account-box {
+                padding: 22px;
+            }
+
+            body {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="brand">
+        <h1>EXPLORE <span>SOUTH INDIA</span></h1>
+        <p>Discover places. Experience culture. Create memories.</p>
+    </div>
+
+    <main class="account-box">
+
+        <div class="tabs">
+            <button type="button" id="loginTab" class="tab active">
+                Login
+            </button>
+
+            <button type="button" id="registerTab" class="tab">
+                Register
+            </button>
+        </div>
+
+        <p id="message" role="status"></p>
+
+        <!-- LOGIN FORM -->
+
+        <section id="loginSection">
+
+            <h2>Welcome Back</h2>
+
+            <p class="subtitle">
+                Login to explore South India and manage your travel plans.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="loginUsername">Username</label>
+
+                <input
+                    type="text"
+                    id="loginUsername"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="main-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="switch-text">
+                New user?
+                <button type="button" id="switchToRegister">
+                    Create Account
+                </button>
+            </p>
+
+        </section>
+
+        <!-- REGISTER FORM -->
+
+        <section id="registerSection" class="hidden">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Register to start your South India travel journey.
+            </p>
+
+            <form id="registerForm">
+
+                <label for="registerUsername">Username</label>
+
+                <input
+                    type="text"
+                    id="registerUsername"
+                    placeholder="Choose a username"
+                    minlength="3"
+                    maxlength="50"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Enter password again"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit" class="main-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <button type="button" id="switchToLogin">
+                    Login
+                </button>
+            </p>
+
+        </section>
+
+        <!-- LOGGED-IN USER -->
+
+        <section id="userSection" class="hidden">
+
+            <h2 id="welcomeText"></h2>
+
+            <p class="subtitle">
+                You are successfully logged in.
+            </p>
+
+            <button type="button" id="homeBtn" class="main-btn">
+                Explore Website
+            </button>
+
+            <button type="button" id="plansBtn" class="main-btn">
+                My Travel Plans
+            </button>
+
+            <button type="button" id="logoutBtn" class="main-btn">
+                Logout
+            </button>
+
+        </section>
+
+    </main>
+
+    <p class="footer">
+        © 2026 Explore South India. All Rights Reserved.
+    </p>
+
+    <script>
+
+        const loginSection = document.getElementById("loginSection");
+        const registerSection = document.getElementById("registerSection");
+        const userSection = document.getElementById("userSection");
+
+        const loginTab = document.getElementById("loginTab");
+        const registerTab = document.getElementById("registerTab");
+
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        const message = document.getElementById("message");
+
+        function showMessage(text, success = false) {
+            message.textContent = text;
+            message.style.color = success ? "green" : "#b3261e";
+        }
+
+        function showLogin() {
+            loginSection.classList.remove("hidden");
+            registerSection.classList.add("hidden");
+            userSection.classList.add("hidden");
+
+            loginTab.classList.add("active");
+            registerTab.classList.remove("active");
+
+            message.textContent = "";
+        }
+
+        function showRegister() {
+            loginSection.classList.add("hidden");
+            registerSection.classList.remove("hidden");
+            userSection.classList.add("hidden");
+
+            loginTab.classList.remove("active");
+            registerTab.classList.add("active");
+
+            message.textContent = "";
+        }
+
+        function showUser(username) {
+            loginSection.classList.add("hidden");
+            registerSection.classList.add("hidden");
+            userSection.classList.remove("hidden");
+
+            loginTab.parentElement.classList.add("hidden");
+
+            document.getElementById("welcomeText").textContent =
+                "Welcome, " + username + "!";
+        }
+
+        loginTab.onclick = showLogin;
+        registerTab.onclick = showRegister;
+
+        document.getElementById("switchToLogin").onclick = showLogin;
+        document.getElementById("switchToRegister").onclick = showRegister;
+
+        // CHECK LOGIN STATUS
+
+        async function checkLogin() {
+            try {
+                const response = await fetch("/api/user/status", {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                if (data.loggedIn) {
+                    showUser(data.username);
+                }
+
+            } catch (error) {
+                showMessage("Unable to connect to the server.");
+            }
+        }
+
+        // REGISTER USER
+
+        registerForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const username = document.getElementById(
+                "registerUsername"
+            ).value.trim();
+
+            const password = document.getElementById(
+                "registerPassword"
+            ).value;
+
+            const confirmPassword = document.getElementById(
+                "confirmPassword"
+            ).value;
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match.");
+                return;
+            }
+
+            const button = registerForm.querySelector("button");
+            button.disabled = true;
+
+            try {
+
+                const response = await fetch("/api/user/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || data.error || "Registration failed."
+                    );
+                }
+
+                registerForm.reset();
+
+                showLogin();
+
+                document.getElementById("loginUsername").value = username;
+
+                showMessage(
+                    "Account created successfully! Please login.",
+                    true
+                );
+
+            } catch (error) {
+
+                showMessage(error.message);
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+
+        });
+
+        // LOGIN USER
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const username = document.getElementById(
+                "loginUsername"
+            ).value.trim();
+
+            const password = document.getElementById(
+                "loginPassword"
+            ).value;
+
+            const button = loginForm.querySelector("button");
+            button.disabled = true;
+
+            try {
+
+                const response = await fetch("/api/user/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || data.error || "Invalid login details."
+                    );
+                }
+
+                window.location.replace("/index.html");
+
+            } catch (error) {
+
+                showMessage(error.message);
+                button.disabled = false;
+
+            }
+
+        });
+
+        // OPEN HOMEPAGE
+
+        document.getElementById("homeBtn").onclick = function() {
+            window.location.href = "/index.html";
+        };
+
+        // OPEN TRAVEL PLANS
+
+        document.getElementById("plansBtn").onclick = function() {
+            window.location.href = "/plans.html";
+        };
+
+        // LOGOUT
+
+        document.getElementById("logoutBtn").onclick = async function() {
+
+            try {
+
+                const response = await fetch("/api/user/logout", {
+                    method: "POST"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Logout failed.");
+                }
+
+                window.location.replace("/account.html");
+
+            } catch (error) {
+
+                showMessage(error.message);
+
+            }
+
+        };
+
+        checkLogin();
+
+    </script>
+
+</body>
+</html>
